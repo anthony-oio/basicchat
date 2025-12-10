@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Secure Messenger Service Installation Script
+# BasicChat Service Installation Script
 # This script installs and enables systemd services for automatic startup
 
 echo "========================================="
-echo "Secure Messenger Service Installer"
+echo "BasicChat Service Installer"
 echo "========================================="
 echo ""
 

@@ -92,7 +92,6 @@ function Chat() {
   const composeWindowRef = useRef(null);
   const isConnecting = useRef(false);
   const isMounted = useRef(true);
-  const myClientId = useRef(null);
 
   // Fetch initial test mode and role colors from server on mount
   useEffect(() => {

@@ -439,7 +439,7 @@ Allowed origins:
 ### Backend Service (`/etc/systemd/system/basicchat-backend.service`)
 ```ini
 [Unit]
-Description=Secure Messenger WebSocket Backend
+Description=BasicChat WebSocket Backend
 After=network.target
 
 [Service]
@@ -457,7 +457,7 @@ WantedBy=multi-user.target
 ### Frontend Service (`/etc/systemd/system/basicchat-frontend.service`)
 ```ini
 [Unit]
-Description=Secure Messenger React Frontend
+Description=BasicChat React Frontend
 After=network.target
 
 [Service]

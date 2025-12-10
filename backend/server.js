@@ -131,7 +131,7 @@ app.get('/statistics', (_req, res) => {
 
 // Health check endpoint
 app.get('/', (_req, res) => {
-  res.send('Secure Messenger Server is Running');
+  res.send('BasicChat Server is Running');
 });
 
 const server = http.createServer(app);
