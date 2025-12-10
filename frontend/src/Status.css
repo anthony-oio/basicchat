@@ -1,0 +1,384 @@
+/* Page wrapper - allows scrolling */
+.status-page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f4f4f8;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.status-container {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.05),
+    0 5px 10px rgba(0, 0, 0, 0.03);
+  padding: 30px;
+  width: 95%;
+  max-width: 1200px;
+  margin: 0 auto 20px auto;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.status-header h1 {
+  margin: 0;
+  color: #2d3748;
+  font-size: 28px;
+}
+
+.back-link {
+  color: #3182ce;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.back-link:hover {
+  background-color: #ebf8ff;
+}
+
+.status-loading {
+  text-align: center;
+  padding: 40px;
+  color: #718096;
+  font-size: 18px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.status-card {
+  background-color: #f7fafc;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.status-label {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.status-value {
+  font-size: 24px;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.status-value.status-small {
+  font-size: 16px;
+}
+
+.status-online {
+  color: #48bb78;
+}
+
+.status-offline {
+  color: #e53e3e;
+}
+
+/* Time Range Selector */
+.time-range-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.time-range-selector button {
+  padding: 10px 20px;
+  background-color: #e2e8f0;
+  border: 2px solid #cbd5e0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  transition: all 0.2s;
+}
+
+.time-range-selector button:hover {
+  background-color: #cbd5e0;
+}
+
+.time-range-selector button.active {
+  background-color: #3182ce;
+  border-color: #3182ce;
+  color: white;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.metric-card {
+  background-color: #000000;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+.metric-card:nth-child(2) {
+  background-color: #0000FF;
+}
+
+.metric-card:nth-child(3) {
+  background-color: #008000;
+}
+
+.metric-card:nth-child(4) {
+  background-color: #FF0000;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.metric-label {
+  font-size: 13px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* Chart Section */
+.chart-section {
+  background-color: #f7fafc;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.chart-section h2 {
+  margin: 0 0 20px 0;
+  color: #2d3748;
+  font-size: 20px;
+}
+
+.chart-section h3 {
+  margin: 0 0 15px 0;
+  color: #4a5568;
+  font-size: 16px;
+}
+
+.chart-empty {
+  text-align: center;
+  padding: 40px;
+  color: #a0aec0;
+  font-style: italic;
+}
+
+/* Timeline Chart */
+.timeline-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 200px;
+  gap: 5px;
+  padding: 10px;
+  background-color: white;
+  border-radius: 6px;
+}
+
+.timeline-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.timeline-fill {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  transition: all 0.3s;
+}
+
+.timeline-bar:hover .timeline-fill {
+  opacity: 0.8;
+}
+
+.timeline-label {
+  font-size: 10px;
+  color: #718096;
+  margin-top: 5px;
+  writing-mode: horizontal-tb;
+}
+
+/* Bar Chart */
+.chart-container {
+  margin-bottom: 20px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.bar-label {
+  min-width: 120px;
+  font-size: 14px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.bar-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-fill {
+  height: 30px;
+  min-width: 2px;
+  border-radius: 4px;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.bar-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  min-width: 30px;
+}
+
+/* All-Time Section */
+.alltime-section {
+  background-color: #edf2f7;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.alltime-section h2 {
+  margin: 0 0 20px 0;
+  color: #2d3748;
+  font-size: 20px;
+}
+
+.alltime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.alltime-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.alltime-label {
+  font-size: 13px;
+  color: #718096;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.alltime-value {
+  font-size: 28px;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.alltime-value.alltime-small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Status Info Footer */
+.status-info {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  color: #718096;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .status-container {
+    padding: 20px;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .status-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .status-header h1 {
+    font-size: 22px;
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .time-range-selector {
+    flex-direction: column;
+  }
+
+  .time-range-selector button {
+    width: 100%;
+  }
+
+  .bar-label {
+    min-width: 80px;
+    font-size: 12px;
+  }
+
+  .timeline-label {
+    font-size: 8px;
+  }
+
+  .alltime-grid {
+    grid-template-columns: 1fr;
+  }
+}

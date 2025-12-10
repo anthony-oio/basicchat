@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Chat - As-Built Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+        }
+        .meta {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .meta p {
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        tr:hover {
+            background: #f1f1f1;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        code {
+            background: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+        pre code {
+            background: transparent;
+            padding: 0;
+        }
+        .diagram {
+            background: #1a252f;
+            color: #3498db;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            padding: 20px;
+            border-radius: 5px;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+        .architecture-diagram {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #bdc3c7;
+            margin: 30px 0;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        a {
+            color: #3498db;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .toc ul {
+            columns: 2;
+        }
+        .toc li {
+            margin: 5px 0;
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            .toc ul { columns: 1; }
+            pre, .diagram { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Basic Chat - As-Built Documentation</h1>
+
+        <div class="meta">
+            <p><strong>Document Type:</strong> Enterprise Architecture As-Built</p>
+            <p><strong>Version:</strong> 2.0</p>
+            <p><strong>Last Updated:</strong> 2025-11-29</p>
+            <p><strong>Classification:</strong> Internal</p>
+        </div>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#executive-summary">Executive Summary</a></li>
+                <li><a href="#system-overview">1. System Overview</a></li>
+                <li><a href="#architecture">2. Architecture</a></li>
+                <li><a href="#technology-stack">3. Technology Stack</a></li>
+                <li><a href="#features">4. Features</a></li>
+                <li><a href="#data-architecture">5. Data Architecture</a></li>
+                <li><a href="#security">6. Security Architecture</a></li>
+                <li><a href="#integration">7. Integration Points</a></li>
+                <li><a href="#operations">8. Operational Characteristics</a></li>
+                <li><a href="#performance">9. Performance Characteristics</a></li>
+                <li><a href="#directory">10. Directory Structure</a></li>
+                <li><a href="#limitations">11. Known Limitations</a></li>
+                <li><a href="#future">12. Future Considerations</a></li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <section id="executive-summary" class="section">
+            <h2>Executive Summary</h2>
+            <p>Basic Chat is a real-time collaborative messaging platform designed for legislative chamber environments. The system enables role-based communication with live compose synchronization, allowing multiple participants to see messages as they are being typed. The platform is accessible via web browsers without requiring software installation.</p>
+        </section>
+
+        <hr>
+
+        <section id="system-overview" class="section">
+            <h2>1. System Overview</h2>
+
+            <h3>1.1 Purpose</h3>
+            <p>Basic Chat provides a lightweight, real-time communication tool optimized for environments requiring:</p>
+            <ul>
+                <li>Role-based message attribution (Speaker, Clerk, Deputy Clerk)</li>
+                <li>Live visibility of message composition across all connected clients</li>
+                <li>Minimal latency for time-sensitive communications</li>
+                <li>Browser-based access with no client installation</li>
+            </ul>
+
+            <h3>1.2 Public Access Points</h3>
+            <table>
+                <tr><th>Endpoint</th><th>URL</th><th>Purpose</th></tr>
+                <tr><td>Web Application</td><td><a href="https://basicchat.cc">https://basicchat.cc</a></td><td>Primary user interface</td></tr>
+                <tr><td>WebSocket API</td><td>wss://ws.basicchat.cc</td><td>Real-time messaging endpoint</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="architecture" class="section">
+            <h2>2. Architecture</h2>
+
+            <h3>2.1 High-Level Architecture Diagram</h3>
+            <div class="architecture-diagram">
+                <svg viewBox="0 0 800 650" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+                    <!-- Cloudflare Layer -->
+                    <rect x="200" y="20" width="400" height="70" rx="10" fill="#f38020" opacity="0.9"/>
+                    <text x="400" y="50" text-anchor="middle" fill="white" font-weight="bold" font-size="16" font-family="sans-serif">CLOUDFLARE</text>
+                    <text x="400" y="72" text-anchor="middle" fill="white" font-size="11" font-family="sans-serif">DNS | CDN | SSL Termination | DDoS Protection</text>
+
+                    <!-- Internet label -->
+                    <text x="400" y="115" text-anchor="middle" fill="#666" font-size="12" font-family="sans-serif">INTERNET</text>
+
+                    <!-- Connection lines from Cloudflare to browsers -->
+                    <line x1="300" y1="90" x2="150" y2="140" stroke="#4ade80" stroke-width="2"/>
+                    <line x1="400" y1="90" x2="400" y2="140" stroke="#4ade80" stroke-width="2"/>
+                    <line x1="500" y1="90" x2="650" y2="140" stroke="#4ade80" stroke-width="2"/>
+
+                    <!-- Browsers -->
+                    <rect x="70" y="140" width="160" height="90" rx="8" fill="#3b82f6"/>
+                    <text x="150" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">Browser #1</text>
+                    <text x="150" y="192" text-anchor="middle" fill="#dbeafe" font-size="12" font-family="sans-serif">React SPA</text>
+                    <text x="150" y="215" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="sans-serif">HTTPS / WSS</text>
+
+                    <rect x="320" y="140" width="160" height="90" rx="8" fill="#3b82f6"/>
+                    <text x="400" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">Browser #2</text>
+                    <text x="400" y="192" text-anchor="middle" fill="#dbeafe" font-size="12" font-family="sans-serif">React SPA</text>
+                    <text x="400" y="215" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="sans-serif">HTTPS / WSS</text>
+
+                    <rect x="570" y="140" width="160" height="90" rx="8" fill="#3b82f6"/>
+                    <text x="650" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">Browser #N</text>
+                    <text x="650" y="192" text-anchor="middle" fill="#dbeafe" font-size="12" font-family="sans-serif">React SPA</text>
+                    <text x="650" y="215" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="sans-serif">HTTPS / WSS</text>
+
+                    <!-- Lines from browsers to tunnel -->
+                    <line x1="150" y1="230" x2="150" y2="260" stroke="#4ade80" stroke-width="2"/>
+                    <line x1="150" y1="260" x2="400" y2="260" stroke="#4ade80" stroke-width="2"/>
+                    <line x1="400" y1="230" x2="400" y2="290" stroke="#4ade80" stroke-width="2"/>
+                    <line x1="650" y1="230" x2="650" y2="260" stroke="#4ade80" stroke-width="2"/>
+                    <line x1="650" y1="260" x2="400" y2="260" stroke="#4ade80" stroke-width="2"/>
+
+                    <!-- Cloudflare Tunnel -->
+                    <rect x="150" y="290" width="500" height="55" rx="8" fill="#8b5cf6"/>
+                    <text x="400" y="315" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">CLOUDFLARE TUNNEL</text>
+                    <text x="400" y="335" text-anchor="middle" fill="#ddd6fe" font-size="11" font-family="sans-serif">Encrypted Secure Ingress</text>
+
+                    <!-- Arrow from tunnel to server -->
+                    <line x1="400" y1="345" x2="400" y2="380" stroke="#4ade80" stroke-width="3"/>
+                    <polygon points="400,390 395,380 405,380" fill="#4ade80"/>
+
+                    <!-- Host Server Container -->
+                    <rect x="80" y="400" width="640" height="230" rx="12" fill="#0f172a" stroke="#4ade80" stroke-width="2"/>
+                    <text x="400" y="428" text-anchor="middle" fill="#4ade80" font-weight="bold" font-size="14" font-family="sans-serif">HOST SERVER (Ubuntu Linux)</text>
+
+                    <!-- Frontend Box -->
+                    <rect x="110" y="450" width="280" height="130" rx="8" fill="#0ea5e9"/>
+                    <text x="250" y="480" text-anchor="middle" fill="white" font-weight="bold" font-size="15" font-family="sans-serif">FRONTEND</text>
+                    <text x="250" y="502" text-anchor="middle" fill="#e0f2fe" font-size="12" font-family="sans-serif">React Application</text>
+
+                    <rect x="130" y="515" width="240" height="50" rx="5" fill="#0284c7"/>
+                    <text x="250" y="538" text-anchor="middle" fill="white" font-size="11" font-family="sans-serif">Chat.js | Settings.js | Status.js</text>
+                    <text x="250" y="555" text-anchor="middle" fill="#bae6fd" font-size="10" font-family="sans-serif">Port 3000</text>
+
+                    <!-- Backend Box -->
+                    <rect x="410" y="450" width="280" height="130" rx="8" fill="#22c55e"/>
+                    <text x="550" y="480" text-anchor="middle" fill="white" font-weight="bold" font-size="15" font-family="sans-serif">BACKEND</text>
+                    <text x="550" y="502" text-anchor="middle" fill="#dcfce7" font-size="12" font-family="sans-serif">Node.js + Express + WebSocket</text>
+
+                    <rect x="430" y="515" width="240" height="50" rx="5" fill="#16a34a"/>
+                    <text x="550" y="538" text-anchor="middle" fill="white" font-size="11" font-family="sans-serif">WebSocket Server (ws)</text>
+                    <text x="550" y="555" text-anchor="middle" fill="#bbf7d0" font-size="10" font-family="sans-serif">Port 5000</text>
+
+                    <!-- Bidirectional arrow between frontend and backend -->
+                    <line x1="390" y1="510" x2="410" y2="510" stroke="white" stroke-width="2"/>
+                    <polygon points="408,506 418,510 408,514" fill="white"/>
+                    <line x1="410" y1="525" x2="390" y2="525" stroke="white" stroke-width="2"/>
+                    <polygon points="392,521 382,525 392,529" fill="white"/>
+                    <text x="400" y="500" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">API</text>
+
+                    <!-- systemd label -->
+                    <rect x="250" y="595" width="300" height="28" rx="5" fill="#6366f1"/>
+                    <text x="400" y="614" text-anchor="middle" fill="white" font-size="12" font-family="sans-serif">systemd Service Management</text>
+
+                    <!-- Legend -->
+                    <rect x="620" y="595" width="90" height="28" rx="5" fill="#1e293b"/>
+                    <line x1="630" y1="609" x2="655" y2="609" stroke="#4ade80" stroke-width="2"/>
+                    <text x="665" y="613" fill="#94a3b8" font-size="10" font-family="sans-serif">Data Flow</text>
+                </svg>
+            </div>
+
+            <h3>2.2 Deployment Architecture</h3>
+            <table>
+                <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+                <tr><td>CDN/Proxy</td><td>Cloudflare</td><td>DNS management, SSL termination, DDoS protection</td></tr>
+                <tr><td>Ingress</td><td>Cloudflare Tunnel</td><td>Secure tunnel from Cloudflare to host server</td></tr>
+                <tr><td>Application</td><td>Node.js + React</td><td>Frontend SPA and WebSocket backend</td></tr>
+                <tr><td>Process Management</td><td>systemd</td><td>Service lifecycle management, auto-restart</td></tr>
+                <tr><td>Host OS</td><td>Ubuntu Linux</td><td>Server operating system</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="technology-stack" class="section">
+            <h2>3. Technology Stack</h2>
+
+            <h3>3.1 Backend Technologies</h3>
+            <table>
+                <tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+                <tr><td>Node.js</td><td>18.x+</td><td>JavaScript runtime environment</td></tr>
+                <tr><td>Express.js</td><td>4.x</td><td>HTTP server framework</td></tr>
+                <tr><td>ws</td><td>8.x</td><td>WebSocket server library</td></tr>
+                <tr><td>cors</td><td>2.x</td><td>Cross-Origin Resource Sharing middleware</td></tr>
+            </table>
+
+            <h3>3.2 Frontend Technologies</h3>
+            <table>
+                <tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+                <tr><td>React</td><td>18.x</td><td>Component-based UI framework</td></tr>
+                <tr><td>React Router</td><td>6.x</td><td>Client-side routing</td></tr>
+                <tr><td>Create React App</td><td>5.x</td><td>Build toolchain and development server</td></tr>
+            </table>
+
+            <h3>3.3 Infrastructure Technologies</h3>
+            <table>
+                <tr><th>Technology</th><th>Purpose</th></tr>
+                <tr><td>Cloudflare</td><td>DNS, SSL, CDN, Tunnel</td></tr>
+                <tr><td>systemd</td><td>Linux service management</td></tr>
+                <tr><td>Ubuntu Linux</td><td>Host operating system</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="features" class="section">
+            <h2>4. Features</h2>
+
+            <h3>4.1 Core Features</h3>
+            <table>
+                <tr><th>Feature</th><th>Description</th></tr>
+                <tr><td><strong>Real-time Messaging</strong></td><td>Instant message delivery to all connected clients via WebSocket</td></tr>
+                <tr><td><strong>Live Compose Sync</strong></td><td>See what other users are typing before they submit</td></tr>
+                <tr><td><strong>Role-based Identity</strong></td><td>Messages attributed to roles (Speaker, Clerk, Deputy Clerk)</td></tr>
+                <tr><td><strong>Role Colour Coding</strong></td><td>Visual differentiation of messages by role with configurable colours</td></tr>
+                <tr><td><strong>Dual-window Interface</strong></td><td>Separate areas for message history and live composition</td></tr>
+            </table>
+
+            <h3>4.2 User Interface Features</h3>
+            <table>
+                <tr><th>Feature</th><th>Description</th></tr>
+                <tr><td><strong>Expandable Compose Window</strong></td><td>Toggle between compact (200px) and expanded (500px) views</td></tr>
+                <tr><td><strong>Keyboard Shortcuts</strong></td><td>F6/F7 (font size), F9 (clear compose), F10 (clear all), Enter (send)</td></tr>
+                <tr><td><strong>Clickable Action Labels</strong></td><td>Footer labels act as buttons for keyboard shortcut actions</td></tr>
+                <tr><td><strong>Auto-scroll</strong></td><td>Message window automatically scrolls to show newest messages</td></tr>
+                <tr><td><strong>Font Size Control</strong></td><td>Adjustable font size (12px - 48px range)</td></tr>
+            </table>
+
+            <h3>4.3 Administrative Features</h3>
+            <table>
+                <tr><th>Feature</th><th>Description</th></tr>
+                <tr><td><strong>Test Mode</strong></td><td>Displays client identifiers (IP address, session ID) for troubleshooting</td></tr>
+                <tr><td><strong>Server-side Role Colours</strong></td><td>Colour settings synchronized across all clients</td></tr>
+                <tr><td><strong>Statistics Dashboard</strong></td><td>Message and connection analytics with timeline visualizations</td></tr>
+                <tr><td><strong>Persistent Statistics</strong></td><td>Connection and message metadata survives server restarts</td></tr>
+            </table>
+
+            <h3>4.4 Client Identification</h3>
+            <table>
+                <tr><th>Identifier</th><th>Storage</th><th>Purpose</th></tr>
+                <tr><td>Session ID</td><td>localStorage</td><td>Persistent animal name + random suffix (e.g., "Elephant-A3F9K")</td></tr>
+                <tr><td>IP Address</td><td>Server-side</td><td>Extracted from X-Forwarded-For header (Cloudflare)</td></tr>
+                <tr><td>Client ID</td><td>Server-side</td><td>Generated per WebSocket connection</td></tr>
+            </table>
+
+            <h3>4.5 Settings (Configurable)</h3>
+            <table>
+                <tr><th>Setting</th><th>Scope</th><th>Storage</th><th>Description</th></tr>
+                <tr><td>User Role</td><td>Per-client</td><td>localStorage</td><td>Speaker, Clerk, Deputy Clerk, or custom</td></tr>
+                <tr><td>Character Limit</td><td>Per-client</td><td>localStorage</td><td>Auto-send threshold (100-5000 chars)</td></tr>
+                <tr><td>Test Mode</td><td>Global</td><td>Server memory</td><td>Enable/disable diagnostic information</td></tr>
+                <tr><td>Role Colours</td><td>Global</td><td>Server memory</td><td>Customizable colour per role</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="data-architecture" class="section">
+            <h2>5. Data Architecture</h2>
+
+            <h3>5.1 Data Flow</h3>
+            <div class="architecture-diagram">
+                <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+                    <!-- Client A -->
+                    <rect x="50" y="50" width="150" height="100" rx="8" fill="#3b82f6"/>
+                    <text x="125" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">Client A</text>
+                    <text x="125" y="110" text-anchor="middle" fill="#bfdbfe" font-size="11" font-family="sans-serif">Compose Message</text>
+                    <text x="125" y="130" text-anchor="middle" fill="#bfdbfe" font-size="11" font-family="sans-serif">Submit (Enter)</text>
+
+                    <!-- Server -->
+                    <rect x="275" y="50" width="150" height="100" rx="8" fill="#22c55e"/>
+                    <text x="350" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">Server</text>
+                    <text x="350" y="110" text-anchor="middle" fill="#bbf7d0" font-size="11" font-family="sans-serif">Store Message</text>
+                    <text x="350" y="130" text-anchor="middle" fill="#bbf7d0" font-size="11" font-family="sans-serif">Broadcast to All</text>
+
+                    <!-- Client B -->
+                    <rect x="500" y="50" width="150" height="100" rx="8" fill="#3b82f6"/>
+                    <text x="575" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="sans-serif">Client B</text>
+                    <text x="575" y="110" text-anchor="middle" fill="#bfdbfe" font-size="11" font-family="sans-serif">Display Live Text</text>
+                    <text x="575" y="130" text-anchor="middle" fill="#bfdbfe" font-size="11" font-family="sans-serif">Display Message</text>
+
+                    <!-- Arrows -->
+                    <line x1="200" y1="85" x2="275" y2="85" stroke="#4ade80" stroke-width="2"/>
+                    <polygon points="273,81 283,85 273,89" fill="#4ade80"/>
+                    <text x="237" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="sans-serif">WSS</text>
+
+                    <line x1="425" y1="85" x2="500" y2="85" stroke="#4ade80" stroke-width="2"/>
+                    <polygon points="498,81 508,85 498,89" fill="#4ade80"/>
+                    <text x="462" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="sans-serif">WSS</text>
+
+                    <!-- Bidirectional indicator -->
+                    <line x1="275" y1="115" x2="200" y2="115" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5,3"/>
+                    <line x1="500" y1="115" x2="425" y2="115" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5,3"/>
+                </svg>
+            </div>
+
+            <h3>5.2 Server-side Data Structures</h3>
+            <table>
+                <tr><th>Structure</th><th>Type</th><th>Persistence</th><th>Contents</th></tr>
+                <tr><td><code>clients</code></td><td>Map</td><td>Memory</td><td>Active WebSocket connections with client metadata</td></tr>
+                <tr><td><code>messages</code></td><td>Array</td><td>Memory</td><td>Submitted message history (role, text, timestamp, clientId)</td></tr>
+                <tr><td><code>composeTexts</code></td><td>Map</td><td>Memory</td><td>Current compose text per client</td></tr>
+                <tr><td><code>messageMetadata</code></td><td>Array</td><td>File (JSON)</td><td>Message statistics (role, timestamp, character count)</td></tr>
+                <tr><td><code>connectionMetadata</code></td><td>Array</td><td>File (JSON)</td><td>Connection events (connect/disconnect, role, timestamp)</td></tr>
+            </table>
+
+            <h3>5.3 Client-side Storage (localStorage)</h3>
+            <table>
+                <tr><th>Key</th><th>Value</th><th>Purpose</th></tr>
+                <tr><td><code>userRole</code></td><td>String</td><td>Persisted role selection</td></tr>
+                <tr><td><code>persistentSessionId</code></td><td>String</td><td>Unique client identifier (animal-XXXXX format)</td></tr>
+                <tr><td><code>characterLimit</code></td><td>Number</td><td>Auto-send character threshold</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="security" class="section">
+            <h2>6. Security Architecture</h2>
+
+            <h3>6.1 Transport Security</h3>
+            <table>
+                <tr><th>Layer</th><th>Implementation</th></tr>
+                <tr><td>External</td><td>HTTPS/WSS via Cloudflare SSL termination</td></tr>
+                <tr><td>Internal</td><td>Cloudflare Tunnel (encrypted)</td></tr>
+            </table>
+
+            <h3>6.2 Security Headers</h3>
+            <table>
+                <tr><th>Header</th><th>Value</th><th>Purpose</th></tr>
+                <tr><td>Content-Security-Policy</td><td>Restrictive policy</td><td>Prevent XSS, limit resource origins</td></tr>
+                <tr><td>X-Content-Type-Options</td><td>nosniff</td><td>Prevent MIME sniffing</td></tr>
+                <tr><td>X-Frame-Options</td><td>DENY</td><td>Prevent clickjacking</td></tr>
+                <tr><td>X-XSS-Protection</td><td>1; mode=block</td><td>Enable XSS filter</td></tr>
+            </table>
+
+            <h3>6.3 CORS Policy</h3>
+            <p>Allowed origins:</p>
+            <ul>
+                <li><code>https://basicchat.cc</code></li>
+                <li><code>https://ws.basicchat.cc</code></li>
+            </ul>
+
+            <h3>6.4 Security Considerations</h3>
+            <table>
+                <tr><th>Consideration</th><th>Current State</th></tr>
+                <tr><td>Authentication</td><td>Not implemented - open access</td></tr>
+                <tr><td>Authorization</td><td>Not implemented - all users equal</td></tr>
+                <tr><td>Message Encryption</td><td>Transport-level only (TLS)</td></tr>
+                <tr><td>Audit Logging</td><td>Statistics metadata only (no message content)</td></tr>
+                <tr><td>Rate Limiting</td><td>Not implemented</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="integration" class="section">
+            <h2>7. Integration Points</h2>
+
+            <h3>7.1 API Endpoints</h3>
+            <table>
+                <tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr>
+                <tr><td><code>/</code></td><td>GET</td><td>Health check (returns "Basic Chat Server is running")</td></tr>
+                <tr><td><code>/status</code></td><td>GET</td><td>Server status and statistics</td></tr>
+            </table>
+
+            <h3>7.2 WebSocket Protocol</h3>
+            <p><strong>Connection:</strong> <code>wss://ws.basicchat.cc</code></p>
+
+            <h4>Message Types (Client to Server):</h4>
+            <table>
+                <tr><th>Type</th><th>Purpose</th></tr>
+                <tr><td><code>__client_info__</code></td><td>Client identification on connect</td></tr>
+                <tr><td><code>compose_update</code></td><td>Real-time typing broadcast</td></tr>
+                <tr><td><code>submit_message</code></td><td>Final message submission</td></tr>
+                <tr><td><code>clear_compose</code></td><td>Clear own compose text</td></tr>
+                <tr><td><code>clear_all</code></td><td>Clear all messages (broadcast)</td></tr>
+                <tr><td><code>set_test_mode</code></td><td>Toggle test mode</td></tr>
+                <tr><td><code>set_role_color</code></td><td>Update role colour</td></tr>
+            </table>
+
+            <h4>Message Types (Server to Client):</h4>
+            <table>
+                <tr><th>Type</th><th>Purpose</th></tr>
+                <tr><td><code>initial_state</code></td><td>Full state on connect</td></tr>
+                <tr><td><code>new_message</code></td><td>Broadcast new message</td></tr>
+                <tr><td><code>compose_update</code></td><td>Broadcast typing from others</td></tr>
+                <tr><td><code>compose_clear</code></td><td>Broadcast compose cleared</td></tr>
+                <tr><td><code>clear_all</code></td><td>Broadcast full clear</td></tr>
+                <tr><td><code>test_mode_update</code></td><td>Test mode state change</td></tr>
+                <tr><td><code>role_color_update</code></td><td>Role colour change</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="operations" class="section">
+            <h2>8. Operational Characteristics</h2>
+
+            <h3>8.1 Service Management</h3>
+            <table>
+                <tr><th>Service</th><th>Unit Name</th><th>Port</th></tr>
+                <tr><td>Frontend</td><td>basicchat-frontend.service</td><td>3000</td></tr>
+                <tr><td>Backend</td><td>basicchat-backend.service</td><td>5000</td></tr>
+            </table>
+
+            <h3>8.2 Recovery Behaviour</h3>
+            <table>
+                <tr><th>Scenario</th><th>Behaviour</th></tr>
+                <tr><td>Service crash</td><td>Auto-restart after 10 seconds (systemd)</td></tr>
+                <tr><td>Server reboot</td><td>Services start automatically (systemd enabled)</td></tr>
+                <tr><td>Statistics</td><td>Persisted to disk, loaded on restart</td></tr>
+                <tr><td>Messages</td><td>Lost on restart (in-memory only)</td></tr>
+            </table>
+
+            <h3>8.3 Monitoring</h3>
+            <table>
+                <tr><th>Metric</th><th>Source</th></tr>
+                <tr><td>Service status</td><td><code>systemctl status</code></td></tr>
+                <tr><td>Application logs</td><td><code>journalctl -u &lt;service&gt;</code></td></tr>
+                <tr><td>Connection count</td><td><code>/status</code> API endpoint</td></tr>
+                <tr><td>Message statistics</td><td>Statistics dashboard (<code>/status</code> page)</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="performance" class="section">
+            <h2>9. Performance Characteristics</h2>
+
+            <h3>9.1 Current Capacity</h3>
+            <table>
+                <tr><th>Metric</th><th>Limit</th></tr>
+                <tr><td>Concurrent connections</td><td>Limited by server memory and Node.js defaults</td></tr>
+                <tr><td>Message history</td><td>Unbounded (in-memory)</td></tr>
+                <tr><td>Compose text size</td><td>300 characters default (configurable)</td></tr>
+            </table>
+
+            <h3>9.2 Latency</h3>
+            <table>
+                <tr><th>Operation</th><th>Expected Latency</th></tr>
+                <tr><td>Message delivery</td><td>&lt;100ms (local network)</td></tr>
+                <tr><td>Compose sync</td><td>&lt;50ms (WebSocket)</td></tr>
+                <tr><td>Initial page load</td><td>~2-3 seconds</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="directory" class="section">
+            <h2>10. Directory Structure</h2>
+            <pre>/home/anthony/basicchat/
+├── backend/
+│   ├── server.js                 # WebSocket server application
+│   ├── statistics-data.json      # Persistent statistics storage
+│   ├── package.json              # Backend dependencies
+│   └── node_modules/             # Installed packages
+├── frontend/
+│   ├── src/
+│   │   ├── App.js                # Router configuration
+│   │   ├── App.css               # Global styles
+│   │   ├── Chat.js               # Main chat component
+│   │   ├── Settings.js           # Settings component
+│   │   ├── Status.js             # Statistics component
+│   │   └── Status.css            # Statistics styles
+│   ├── public/
+│   │   ├── index.html            # HTML template
+│   │   ├── manifest.json         # PWA manifest
+│   │   └── favicon.ico           # Application icon
+│   ├── package.json              # Frontend dependencies
+│   └── node_modules/             # Installed packages
+└── AS-BUILT-DOCUMENTATION.md     # This document</pre>
+        </section>
+
+        <hr>
+
+        <section id="limitations" class="section">
+            <h2>11. Known Limitations</h2>
+            <table>
+                <tr><th>Limitation</th><th>Impact</th><th>Potential Mitigation</th></tr>
+                <tr><td>No authentication</td><td>Anyone can access and send messages</td><td>Implement user authentication</td></tr>
+                <tr><td>In-memory messages</td><td>Messages lost on restart</td><td>Add database persistence</td></tr>
+                <tr><td>Single server</td><td>No horizontal scaling</td><td>Implement clustering or message broker</td></tr>
+                <tr><td>No message history limit</td><td>Memory growth over time</td><td>Add message retention policy</td></tr>
+                <tr><td>No rate limiting</td><td>Potential abuse</td><td>Implement request throttling</td></tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="future" class="section">
+            <h2>12. Future Considerations</h2>
+
+            <h3>12.1 Scalability Options</h3>
+            <ul>
+                <li>Database integration (PostgreSQL, MongoDB) for message persistence</li>
+                <li>Redis for session management and pub/sub</li>
+                <li>Load balancer for horizontal scaling</li>
+                <li>Message queue (RabbitMQ, Kafka) for decoupled processing</li>
+            </ul>
+
+            <h3>12.2 Feature Roadmap Candidates</h3>
+            <ul>
+                <li>User authentication and authorization</li>
+                <li>Private rooms/channels</li>
+                <li>Message search and filtering</li>
+                <li>File attachments</li>
+                <li>Desktop/mobile notifications</li>
+                <li>Message editing and deletion</li>
+                <li>Export functionality</li>
+                <li>Admin dashboard</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section class="section">
+            <h2>Appendix A: Status API Response</h2>
+            <pre>{
+  "status": "online",
+  "uptime": 3600.5,
+  "connectedClients": 5,
+  "timestamp": "2025-11-29T00:00:00.000Z",
+  "testMode": false,
+  "roleColors": {
+    "Speaker": "#000000",
+    "Clerk": "#0000FF",
+    "Deputy Clerk": "#008000",
+    "Unknown": "#FF0000"
+  }
+}</pre>
+        </section>
+
+        <hr>
+
+        <section class="section">
+            <h2>Document Control</h2>
+            <table>
+                <tr><th>Version</th><th>Date</th><th>Author</th><th>Changes</th></tr>
+                <tr><td>1.0</td><td>2025-11-28</td><td>anthony</td><td>Initial documentation</td></tr>
+                <tr><td>2.0</td><td>2025-11-29</td><td>anthony</td><td>Enterprise architecture format, added diagrams, technology stack, security architecture</td></tr>
+            </table>
+        </section>
+
+        <hr>
+        <p style="text-align: center; color: #7f8c8d; margin-top: 40px;">
+            <a href="/">Return to Basic Chat</a> |
+            <a href="index.md">View Markdown Source</a>
+        </p>
+    </div>
+</body>
+</html>
