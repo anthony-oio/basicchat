@@ -165,7 +165,7 @@ basicchat/
 
 The frontend automatically detects whether it's running locally or in production:
 - **Local**: Connects to `ws://localhost:5000`
-- **Production**: Connects to `wss://ws.basicchat.cc`
+- **Production**: Connects to `wss://basicchat.zerostep.cc` (same origin as the page, via `window.location.host`)
 
 To customize the WebSocket URL, modify the connection logic in `frontend/src/Chat.js`.
 

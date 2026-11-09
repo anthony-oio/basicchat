@@ -25,8 +25,8 @@ Basic Chat provides a lightweight, real-time communication tool optimized for en
 ### 1.2 Public Access Points
 | Endpoint | URL | Purpose |
 |----------|-----|---------|
-| Web Application | https://basicchat.cc | Primary user interface |
-| WebSocket API | wss://ws.basicchat.cc | Real-time messaging endpoint |
+| Web Application | https://basicchat.zerostep.cc | Primary user interface |
+| WebSocket API | wss://basicchat.zerostep.cc | Real-time messaging endpoint (same origin) |
 
 ---
 
@@ -273,8 +273,7 @@ Basic Chat provides a lightweight, real-time communication tool optimized for en
 ### 6.3 CORS Policy
 
 Allowed origins:
-- `https://basicchat.cc`
-- `https://ws.basicchat.cc`
+- `https://basicchat.zerostep.cc`
 
 ### 6.4 Security Considerations
 
@@ -299,7 +298,7 @@ Allowed origins:
 
 ### 7.2 WebSocket Protocol
 
-**Connection:** `wss://ws.basicchat.cc`
+**Connection:** `wss://basicchat.zerostep.cc` (same host as the web application)
 
 **Message Types (Client to Server):**
 | Type | Purpose |

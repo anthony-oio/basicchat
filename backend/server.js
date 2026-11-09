@@ -16,8 +16,8 @@ app.use((req, res, next) => {
 
   // Security Headers
   res.header('Content-Security-Policy', 
-    "default-src 'self' https://basicchat.cc https://ws.basicchat.cc; " +
-    "connect-src 'self' https://basicchat.cc https://ws.basicchat.cc ws://ws.basicchat.cc wss://ws.basicchat.cc;"
+    "default-src 'self' https://basicchat.zerostep.cc; " +
+    "connect-src 'self' https://basicchat.zerostep.cc wss://basicchat.zerostep.cc;"
   );
 
   next();
@@ -25,8 +25,7 @@ app.use((req, res, next) => {
 
 app.use(cors({
   origin: [
-    'https://basicchat.cc',
-    'https://ws.basicchat.cc',
+    'https://basicchat.zerostep.cc',
     'http://localhost:3000',
     'http://192.168.1.35:3000'
   ]
